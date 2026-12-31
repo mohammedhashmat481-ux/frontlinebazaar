@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Daily backup script for New Frontline Bazaar (newfrontlinebazaar.in)
+# Daily backup script for New Frontline Bazaar (frontlinebazaar.com)
 # - Dumps dedicated PostgreSQL container (nfb-postgres)
 # - Archives persistent card image uploads volume (nfb_card_uploads)
 # - Uploads both to an off-server S3-compatible store (e.g. Cloudflare R2)

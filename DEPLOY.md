@@ -1,4 +1,4 @@
-# Deployment Guide — New Frontline Bazaar (`newfrontlinebazaar.in`)
+# Deployment Guide — New Frontline Bazaar (`frontlinebazaar.com`)
 
 This guide is designed for an Ubuntu VPS that **may already run an existing CRM**. Nothing in these steps stops, modifies, or shares databases with any existing CRM.
 
@@ -45,7 +45,7 @@ echo "CRM_WEBHOOK_SECRET=$(openssl rand -hex 32)"
 
 **Production `.env` checklist:**
 - `NODE_ENV=production`
-- `NEXT_PUBLIC_SITE_URL=https://newfrontlinebazaar.in`
+- `NEXT_PUBLIC_SITE_URL=https://frontlinebazaar.com`
 - `POSTGRES_DB=newfrontlinebazaar`, `POSTGRES_USER=nfb_user`, strong `POSTGRES_PASSWORD`, matching `DATABASE_URL`
 - Strong `REDIS_PASSWORD` and matching `REDIS_URL=redis://:<REDIS_PASSWORD>@redis:6379`
 - `ADMIN_EMAIL` and `ADMIN_PASSWORD` (minimum 12 characters; remove `ADMIN_PASSWORD` from `.env` after seeding if desired)
@@ -83,13 +83,13 @@ curl -i http://127.0.0.1:3810/api/health
 ## Step 4: Host Nginx & Let's Encrypt SSL
 
 ```bash
-sudo cp nginx/host-proxy-newfrontlinebazaar.conf /etc/nginx/sites-available/newfrontlinebazaar.in
-sudo ln -sf /etc/nginx/sites-available/newfrontlinebazaar.in /etc/nginx/sites-enabled/newfrontlinebazaar.in
+sudo cp nginx/host-proxy-newfrontlinebazaar.conf /etc/nginx/sites-available/frontlinebazaar.com
+sudo ln -sf /etc/nginx/sites-available/frontlinebazaar.com /etc/nginx/sites-enabled/frontlinebazaar.com
 sudo nginx -t
 sudo systemctl reload nginx
 
-# Issue and auto-renew SSL certificate for newfrontlinebazaar.in only
-sudo certbot --nginx -d newfrontlinebazaar.in -d www.newfrontlinebazaar.in
+# Issue and auto-renew SSL certificate for frontlinebazaar.com only
+sudo certbot --nginx -d frontlinebazaar.com -d www.frontlinebazaar.com
 sudo certbot renew --dry-run
 ```
 
@@ -97,7 +97,7 @@ sudo certbot renew --dry-run
 
 ## Step 5: Cloudflare Configuration
 
-1. Point `A` records for `newfrontlinebazaar.in` and `www` to your VPS IP with Cloudflare proxy (**Orange Cloud**) enabled.
+1. Point `A` records for `frontlinebazaar.com` and `www` to your VPS IP with Cloudflare proxy (**Orange Cloud**) enabled.
 2. **SSL/TLS mode:** Set to **Full (strict)**. Enable **Always Use HTTPS**.
 3. **Cache Rules (important):**
    - **Bypass Cache** when URI Path starts with `/admin` OR starts with `/api/`.
@@ -127,7 +127,7 @@ sudo apt-get update && sudo apt-get install -y awscli
 ./scripts/restore-db.sh ./backups/daily/<YYYY-MM-DD_HHMMSS> --confirm
 ```
 
-- **Uptime Monitoring:** Configure an external uptime monitor (e.g., UptimeRobot / Cloudflare Health Checks) to check `https://newfrontlinebazaar.in/api/health` every 1–5 minutes and alert on non-200 responses.
+- **Uptime Monitoring:** Configure an external uptime monitor (e.g., UptimeRobot / Cloudflare Health Checks) to check `https://frontlinebazaar.com/api/health` every 1–5 minutes and alert on non-200 responses.
 
 ---
 

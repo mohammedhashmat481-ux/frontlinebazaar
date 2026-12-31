@@ -132,7 +132,7 @@ async function main() {
     create: {
       id: 1,
       contactPhone: "[Sample Phone - Edit in Admin]",
-      contactEmail: "contact@newfrontlinebazaar.in",
+      contactEmail: "contact@frontlinebazaar.com",
       contactAddress: "[Sample Office Address - Edit in Admin]",
       foirPercent: 50,
       defaultEmiRate: 10,

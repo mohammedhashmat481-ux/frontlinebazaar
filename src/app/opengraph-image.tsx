@@ -74,7 +74,7 @@ export default function OpenGraphImage() {
             fontWeight: 600,
           }}
         >
-          <span>newfrontlinebazaar.in</span>
+          <span>frontlinebazaar.com</span>
           <span style={{ color: "#059669" }}>Independent Lead Platform</span>
         </div>
       </div>

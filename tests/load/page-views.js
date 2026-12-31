@@ -5,8 +5,8 @@ const TARGET_URL = (__ENV.TARGET_URL || "http://127.0.0.1:8080").replace(/\/+$/,
 
 // Safety guard: never allow accidental load testing against live production domain
 if (
-  TARGET_URL.includes("://newfrontlinebazaar.in") ||
-  TARGET_URL.includes("://www.newfrontlinebazaar.in")
+  TARGET_URL.includes("://frontlinebazaar.com") ||
+  TARGET_URL.includes("://www.frontlinebazaar.com")
 ) {
   throw new Error(
     "Refusing to run k6 load test against live production domain. Point TARGET_URL to staging.",

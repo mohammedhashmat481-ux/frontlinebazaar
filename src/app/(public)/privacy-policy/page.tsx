@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: "Privacy Policy for New Frontline Bazaar (newfrontlinebazaar.in).",
+  description: "Privacy Policy for New Frontline Bazaar (frontlinebazaar.com).",
   alternates: { canonical: "/privacy-policy" },
 };
 
@@ -21,7 +21,7 @@ export default function PrivacyPolicyPage() {
         </h1>
         <p className="mt-4 text-base text-[#475569]">
           This page contains draft placeholders for New Frontline Bazaar
-          (newfrontlinebazaar.in). Replace the sections below with counsel-approved
+          (frontlinebazaar.com). Replace the sections below with counsel-approved
           legal text before launch.
         </p>
 

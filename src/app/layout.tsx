@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://newfrontlinebazaar.in";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://frontlinebazaar.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

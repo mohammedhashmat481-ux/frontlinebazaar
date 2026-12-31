@@ -1,4 +1,4 @@
-# API Reference — New Frontline Bazaar (`newfrontlinebazaar.in`)
+# API Reference — New Frontline Bazaar (`frontlinebazaar.com`)
 
 All API responses return JSON with `Cache-Control: no-store, private`.
 

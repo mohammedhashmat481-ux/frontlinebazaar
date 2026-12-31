@@ -15,7 +15,7 @@ import * as storageModule from "@/lib/storage";
 
 const VALID_SESSION: authModule.AdminSession = {
   adminId: "11111111-1111-4111-8111-111111111111",
-  email: "admin@newfrontlinebazaar.in",
+  email: "admin@frontlinebazaar.com",
   name: "Site Admin",
   csrfToken: "a".repeat(64),
   createdAt: "2026-12-28T12:00:00.000Z",
@@ -32,12 +32,12 @@ describe("Phase 5 Admin API security & functionality", () => {
   });
 
   it("blocks unauthorized requests with 401", async () => {
-    const req = new Request("https://newfrontlinebazaar.in/api/admin/loan-types", {
+    const req = new Request("https://frontlinebazaar.com/api/admin/loan-types", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Origin: "https://newfrontlinebazaar.in",
-        Host: "newfrontlinebazaar.in",
+        Origin: "https://frontlinebazaar.com",
+        Host: "frontlinebazaar.com",
       },
       body: JSON.stringify({ name: "Test" }),
     });
@@ -54,13 +54,13 @@ describe("Phase 5 Admin API security & functionality", () => {
     };
     vi.spyOn(redisModule, "getRedisClient").mockReturnValueOnce(mockRedis as never);
 
-    const req = new Request("https://newfrontlinebazaar.in/api/admin/loan-types", {
+    const req = new Request("https://frontlinebazaar.com/api/admin/loan-types", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
         Cookie: `${authModule.ADMIN_SESSION_COOKIE}=${"x".repeat(64)}`,
-        Origin: "https://newfrontlinebazaar.in",
-        Host: "newfrontlinebazaar.in",
+        Origin: "https://frontlinebazaar.com",
+        Host: "frontlinebazaar.com",
         "X-CSRF-Token": "wrong-token",
       },
       body: JSON.stringify({
@@ -82,14 +82,14 @@ describe("Phase 5 Admin API security & functionality", () => {
     });
 
     const limitedRes = await loginPost(
-      new Request("https://newfrontlinebazaar.in/api/admin/auth/login", {
+      new Request("https://frontlinebazaar.com/api/admin/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Origin: "https://newfrontlinebazaar.in",
-          Host: "newfrontlinebazaar.in",
+          Origin: "https://frontlinebazaar.com",
+          Host: "frontlinebazaar.com",
         },
-        body: JSON.stringify({ email: "admin@newfrontlinebazaar.in", password: "wrong" }),
+        body: JSON.stringify({ email: "admin@frontlinebazaar.com", password: "wrong" }),
       }),
     );
     expect(limitedRes.status).toBe(429);
@@ -103,12 +103,12 @@ describe("Phase 5 Admin API security & functionality", () => {
     vi.spyOn(prisma.adminUser, "findUnique").mockResolvedValueOnce(null);
 
     const badCredRes = await loginPost(
-      new Request("https://newfrontlinebazaar.in/api/admin/auth/login", {
+      new Request("https://frontlinebazaar.com/api/admin/auth/login", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          Origin: "https://newfrontlinebazaar.in",
-          Host: "newfrontlinebazaar.in",
+          Origin: "https://frontlinebazaar.com",
+          Host: "frontlinebazaar.com",
         },
         body: JSON.stringify({ email: "nobody@example.com", password: "wrong" }),
       }),
@@ -143,7 +143,7 @@ describe("Phase 5 Admin API security & functionality", () => {
       .mockResolvedValueOnce();
 
     const res = await createLoanTypePost(
-      new Request("https://newfrontlinebazaar.in/api/admin/loan-types", {
+      new Request("https://frontlinebazaar.com/api/admin/loan-types", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -180,7 +180,7 @@ describe("Phase 5 Admin API security & functionality", () => {
       new File([Buffer.from("not a real png image")], "fake.png", { type: "image/png" }),
     );
     const badRes = await uploadPost(
-      new Request("https://newfrontlinebazaar.in/api/admin/uploads", {
+      new Request("https://frontlinebazaar.com/api/admin/uploads", {
         method: "POST",
         body: badForm,
       }),
@@ -195,7 +195,7 @@ describe("Phase 5 Admin API security & functionality", () => {
     okForm.append("file", new File([validPng], "card.png", { type: "image/png" }));
 
     const okRes = await uploadPost(
-      new Request("https://newfrontlinebazaar.in/api/admin/uploads", {
+      new Request("https://frontlinebazaar.com/api/admin/uploads", {
         method: "POST",
         body: okForm,
       }),
@@ -206,7 +206,7 @@ describe("Phase 5 Admin API security & functionality", () => {
 
     // Verify GET /api/uploads/[...key] serves the file back
     const serveRes = await serveUploadGet(
-      new Request(`https://newfrontlinebazaar.in${uploaded.file.url}`),
+      new Request(`https://frontlinebazaar.com${uploaded.file.url}`),
       { params: Promise.resolve({ key: uploaded.file.key.split("/") }) },
     );
     expect(serveRes.status).toBe(200);
@@ -246,7 +246,7 @@ describe("Phase 5 Admin API security & functionality", () => {
     ] as never);
 
     const res = await exportCsvGet(
-      new Request("https://newfrontlinebazaar.in/api/admin/leads/export"),
+      new Request("https://frontlinebazaar.com/api/admin/leads/export"),
     );
 
     expect(res.status).toBe(200);

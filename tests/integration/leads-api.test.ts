@@ -14,12 +14,12 @@ const IDEM_1 = "33333333-3333-4333-8333-333333333333";
 
 function makeRequest(body: unknown, headers: Record<string, string> = {}): Request {
   const raw = typeof body === "string" ? body : JSON.stringify(body);
-  return new Request("https://newfrontlinebazaar.in/api/leads", {
+  return new Request("https://frontlinebazaar.com/api/leads", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      Origin: "https://newfrontlinebazaar.in",
-      Host: "newfrontlinebazaar.in",
+      Origin: "https://frontlinebazaar.com",
+      Host: "frontlinebazaar.com",
       ...headers,
     },
     body: raw,

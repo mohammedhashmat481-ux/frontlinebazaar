@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Restore script for New Frontline Bazaar (newfrontlinebazaar.in)
+# Restore script for New Frontline Bazaar (frontlinebazaar.com)
 # Restores BOTH PostgreSQL database dump and card image uploads volume.
 # Usage: ./scripts/restore-db.sh /path/to/backup-bundle-dir --confirm
 

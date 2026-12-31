@@ -21,7 +21,7 @@ const SAMPLE_PAYLOAD: CrmWebhookPayload = {
   monthlyIncome: 50_000,
   calculatorData: null,
   createdAt: "2026-12-28T12:00:00.000Z",
-  source: "newfrontlinebazaar.in",
+  source: "frontlinebazaar.com",
 };
 
 const SECRET = "test_crm_webhook_secret_key_12345";
@@ -79,7 +79,7 @@ describe("CRM webhook integration (mock HTTP server)", () => {
     expect(result).toEqual({ status: "SENT", attempts: 1, error: null });
     expect(verifiedSignature).toBe(true);
     expect(receivedIdemKey).toBe("NFB-20261228-CRM001");
-    expect(receivedSource).toBe("newfrontlinebazaar.in");
+    expect(receivedSource).toBe("frontlinebazaar.com");
   });
 
   it("retries 500 and 429 responses and succeeds when CRM recovers", async () => {

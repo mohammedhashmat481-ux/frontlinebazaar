@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://newfrontlinebazaar.in").replace(
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "https://frontlinebazaar.com").replace(
   /\/+$/,
   "",
 );

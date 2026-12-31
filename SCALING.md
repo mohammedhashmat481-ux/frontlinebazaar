@@ -1,4 +1,4 @@
-# Scaling Guide — New Frontline Bazaar (`newfrontlinebazaar.in`)
+# Scaling Guide — New Frontline Bazaar (`frontlinebazaar.com`)
 
 This application is designed to be stateless at the web tier so you can grow capacity by adding infrastructure without rewriting business logic. Actual traffic capacity always depends on real staging benchmarks on your hardware—do not assume untested numbers.
 
@@ -7,7 +7,7 @@ This application is designed to be stateless at the web tier so you can grow cap
 ## Stage 1: Single Server + Cloudflare CDN (Starting Setup)
 
 **Topology:**
-- Cloudflare CDN in front of `newfrontlinebazaar.in`
+- Cloudflare CDN in front of `frontlinebazaar.com`
 - Single Ubuntu VPS (working target: 2 vCPU, 8 GB RAM) running Docker Compose (`web`, `worker`, `postgres`, `redis`, `nginx`) with explicit container memory limits
 - Public pages (`/`, `/credit-cards`, `/calculators`) statically prerendered and revalidated on demand when admin saves changes
 - Redis caches public catalog/settings, stores admin sessions and rate limits, and buffers lead writes through BullMQ with AOF persistence

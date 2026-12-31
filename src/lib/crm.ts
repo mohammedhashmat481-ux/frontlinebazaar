@@ -17,7 +17,7 @@ export interface CrmWebhookPayload {
   monthlyIncome: number | null;
   calculatorData: unknown;
   createdAt: string;
-  source: "newfrontlinebazaar.in";
+  source: "frontlinebazaar.com";
 }
 
 export interface CrmDispatchResult {
@@ -63,7 +63,7 @@ export function buildCrmPayloadFromLead(lead: Lead): CrmWebhookPayload {
     monthlyIncome: lead.monthlyIncome !== null ? Number(lead.monthlyIncome) : null,
     calculatorData: lead.calculatorData,
     createdAt: lead.createdAt.toISOString(),
-    source: "newfrontlinebazaar.in",
+    source: "frontlinebazaar.com",
   };
 }
 

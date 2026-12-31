@@ -1,4 +1,4 @@
-# New Frontline Bazaar (`newfrontlinebazaar.in`)
+# New Frontline Bazaar (`frontlinebazaar.com`)
 
 Production-ready financial lead-generation website built with Next.js (App Router, TypeScript), Tailwind CSS, PostgreSQL (Prisma), Redis + BullMQ, and a standalone worker process.
 
