@@ -1,0 +1,165 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum LeadType {
+  LOAN
+  CREDIT_CARD
+  CALCULATOR
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  CONVERTED
+  REJECTED
+}
+
+enum CalculatorType {
+  EMI
+  ELIGIBILITY
+}
+
+enum CrmSyncStatus {
+  SKIPPED
+  PENDING
+  SENT
+  FAILED
+}
+
+model AdminUser {
+  id           String    @id @default(uuid()) @db.Uuid
+  email        String    @unique
+  name         String
+  passwordHash String    @map("password_hash")
+  isActive     Boolean   @default(true) @map("is_active")
+  lastLoginAt  DateTime? @map("last_login_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model LoanType {
+  id               String   @id @default(uuid()) @db.Uuid
+  slug             String   @unique
+  name             String
+  iconKey          String   @map("icon_key")
+  shortDescription String   @map("short_description")
+  startingRate     String?  @map("starting_rate")
+  isSample         Boolean  @default(false) @map("is_sample")
+  isActive         Boolean  @default(true) @map("is_active")
+  sortOrder        Int      @default(0) @map("sort_order")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  leads Lead[]
+
+  @@index([isActive, sortOrder])
+  @@map("loan_types")
+}
+
+model CreditCard {
+  id         String   @id @default(uuid()) @db.Uuid
+  slug       String   @unique
+  cardName   String   @map("card_name")
+  bankName   String   @map("bank_name")
+  joiningFee String   @map("joining_fee")
+  annualFee  String   @map("annual_fee")
+  benefit1   String
+  benefit2   String
+  benefit3   String
+  imageUrl   String?  @map("image_url")
+  imageKey   String?  @map("image_key")
+  isSample   Boolean  @default(false) @map("is_sample")
+  isActive   Boolean  @default(true) @map("is_active")
+  sortOrder  Int      @default(0) @map("sort_order")
+  createdAt  DateTime @default(now()) @map("created_at")
+  updatedAt  DateTime @updatedAt @map("updated_at")
+
+  leads Lead[]
+
+  @@index([isActive, sortOrder])
+  @@index([bankName])
+  @@map("credit_cards")
+}
+
+model Lead {
+  id                     String          @id @default(uuid()) @db.Uuid
+  referenceNumber        String          @unique @map("reference_number")
+  idempotencyKey         String          @unique @map("idempotency_key")
+  leadType               LeadType        @map("lead_type")
+  status                 LeadStatus      @default(NEW)
+  fullName               String          @map("full_name")
+  mobile                 String          @db.VarChar(10)
+  email                  String?
+  city                   String
+  pinCode                String?         @map("pin_code") @db.VarChar(6)
+  employmentType         String?         @map("employment_type")
+  monthlyIncome          Decimal?        @map("monthly_income") @db.Decimal(14, 2)
+  loanTypeId             String?         @map("loan_type_id") @db.Uuid
+  loanTypeNameSnapshot   String?         @map("loan_type_name_snapshot")
+  loanAmount             Decimal?        @map("loan_amount") @db.Decimal(14, 2)
+  creditCardId           String?         @map("credit_card_id") @db.Uuid
+  creditCardNameSnapshot String?         @map("credit_card_name_snapshot")
+  calculatorType         CalculatorType? @map("calculator_type")
+  calculatorData         Json?           @map("calculator_data")
+  consentGiven           Boolean         @default(true) @map("consent_given")
+  consentText            String          @map("consent_text") @db.Text
+  consentAt              DateTime        @map("consent_at")
+  sourcePath             String?         @map("source_path")
+  ipHash                 String?         @map("ip_hash")
+  notes                  String?         @db.Text
+  crmSyncStatus          CrmSyncStatus   @default(SKIPPED) @map("crm_sync_status")
+  crmSyncedAt            DateTime?       @map("crm_synced_at")
+  crmSyncError           String?         @map("crm_sync_error") @db.Text
+  crmSyncAttempts        Int             @default(0) @map("crm_sync_attempts")
+  createdAt              DateTime        @default(now()) @map("created_at")
+  updatedAt              DateTime        @updatedAt @map("updated_at")
+
+  loanType   LoanType?   @relation(fields: [loanTypeId], references: [id], onDelete: SetNull)
+  creditCard CreditCard? @relation(fields: [creditCardId], references: [id], onDelete: SetNull)
+
+  @@index([mobile])
+  @@index([leadType])
+  @@index([status])
+  @@index([createdAt])
+  @@index([leadType, createdAt])
+  @@index([status, createdAt])
+  @@map("leads")
+}
+
+model SiteSetting {
+  id                     Int      @id @default(1)
+  contactPhone           String   @map("contact_phone")
+  contactEmail           String   @map("contact_email")
+  contactAddress         String   @map("contact_address")
+  foirPercent            Decimal  @default(50.00) @map("foir_percent") @db.Decimal(5, 2)
+  defaultEmiRate         Decimal  @default(10.00) @map("default_emi_rate") @db.Decimal(5, 2)
+  defaultEligibilityRate Decimal  @default(10.00) @map("default_eligibility_rate") @db.Decimal(5, 2)
+  footerDisclaimer       String   @map("footer_disclaimer") @db.Text
+  updatedAt              DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model FailedLeadJob {
+  id              String    @id @default(uuid()) @db.Uuid
+  jobId           String    @map("job_id")
+  referenceNumber String    @map("reference_number")
+  idempotencyKey  String    @map("idempotency_key")
+  payload         Json?
+  errorMessage    String    @map("error_message") @db.Text
+  attemptsMade    Int       @map("attempts_made")
+  failedAt        DateTime  @default(now()) @map("failed_at")
+  resolvedAt      DateTime? @map("resolved_at")
+
+  @@index([failedAt])
+  @@index([resolvedAt])
+  @@map("failed_lead_jobs")
+}

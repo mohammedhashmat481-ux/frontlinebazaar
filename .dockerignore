@@ -1,0 +1,15 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+storage/uploads/*
+backups
+coverage
+npm-debug.log*
+README.md
+API.md
+SCALING.md
+DEPLOY.md
+tests

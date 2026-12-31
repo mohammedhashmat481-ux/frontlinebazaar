@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --color-bg-page: #ffffff;
+  --color-bg-soft: #faf9f6;
+  --color-text-primary: #18181b;
+  --color-text-muted: #52525b;
+  --color-border-subtle: #e7e5e4;
+  --color-brand-primary: #c2410c;
+  --color-brand-primary-hover: #9a3412;
+  --color-brand-accent: #059669;
+  --color-brand-error: #dc2626;
+}
+
+:root {
+  --bg-page: #ffffff;
+  --bg-soft: #faf9f6;
+  --text-primary: #18181b;
+  --text-muted: #52525b;
+  --border-subtle: #e7e5e4;
+  --brand-primary: #c2410c;
+  --brand-primary-hover: #9a3412;
+  --brand-accent: #059669;
+  --brand-error: #dc2626;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: clip;
+}
+
+/* Visible accessible focus ring everywhere */
+:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+/* Airy soft elevation utilities */
+.shadow-soft {
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 4px 16px rgba(24, 24, 27, 0.04);
+}
+
+.shadow-soft-hover {
+  box-shadow: 0 4px 12px rgba(24, 24, 27, 0.06), 0 14px 28px rgba(24, 24, 27, 0.07);
+}
+
+/* Styled accessible range slider */
+input[type="range"].nfb-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 7px;
+  border-radius: 9999px;
+  background: #e7e5e4;
+  cursor: pointer;
+}
+
+input[type="range"].nfb-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #c2410c;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+  cursor: pointer;
+}
+
+input[type="range"].nfb-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  background: #c2410c;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(194, 65, 12, 0.35);
+  cursor: pointer;
+}
