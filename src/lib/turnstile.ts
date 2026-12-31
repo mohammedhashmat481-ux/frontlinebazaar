@@ -21,11 +21,8 @@ export async function verifyTurnstileToken(
   }
 
   if (!secretKey) {
-    if (isProduction) {
-      logger.error("turnstile_secret_missing_in_production");
-      return { success: false, reason: "Turnstile not configured" };
-    }
-    // Non-production without keys configured: require explicit test key or dev bypass
+    // Turnstile is optional when keys are intentionally left blank.
+    // Honeypot, same-origin check, Redis rate limiting, and Zod validation still run.
     return { success: true };
   }
 
